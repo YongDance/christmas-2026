@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b101d">
+<title>2026 성탄절 연하장 · 독생자를 주신 사랑</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yongdance.github.io/christmas-2026/">
+<meta property="og:title" content="2026 성탄절 연하장 · 독생자를 주신 사랑">
+<meta property="og:description" content="성탄절의 의미를 다시금 되새기며. 음악과 함께 여는 작은 성탄 연하장을 보내드립니다. — 형용준 드림">
+<meta property="og:image" content="https://yongdance.github.io/christmas-2026/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2026 성탄절 연하장 · 독생자를 주신 사랑">
+<meta name="twitter:description" content="성탄절의 의미를 다시금 되새기며. 음악과 함께 여는 작은 성탄 연하장을 보내드립니다.">
+<meta name="twitter:image" content="https://yongdance.github.io/christmas-2026/og-image.jpg">
+<style>
+  /*
+    Look concept — three possibilities considered:
+    1) A folded cotton letterpress card inside a midnight-blue envelope sealed with a gold wax stamp
+    2) A glowing stained-glass cathedral window at dusk
+    3) An illuminated devotional manuscript resting on a dark velvet desk
+
+    Chosen: Midnight Bethlehem starlight greeting letter sealed with an antique gold wax emblem.
+    Ground: deep velvet midnight indigo (#0b101d) fading gently into warm candlelit dusk (#141b2d),
+    with antique gold (#e5c170) accents and warm ivory (#f6f0e2) typography.
+    The page opens directly into the starlight night scene edge to edge — tapping the seal
+    part-opens the letter and starts the violin-and-harp Christmas Eve music.
+  */
+
+  :root {
+    --bg: #0b101d;
+    --bg-deep: #070b14;
+    --surface: rgba(20, 27, 45, 0.72);
+    --surface-solid: #141b2d;
+    --line: rgba(229, 193, 112, 0.24);
+    --line-soft: rgba(246, 240, 226, 0.12);
+    --gold: #e5c170;
+    --gold-bright: #f4d993;
+    --gold-dim: #b8954f;
+    --ivory: #f6f0e2;
+    --ivory-soft: #dfd5be;
+    --muted: #a9a18e;
+    --font-serif: "Hahmlet", "AppleMyungjo", Georgia, serif;
+    --font-display: "Bodoni Moda", "Hahmlet", Georgia, serif;
+    --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: var(--font-serif);
+    line-height: 1.75;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(229, 193, 112, 0.12), transparent 55%),
+      linear-gradient(180deg, #0b101d 0%, #101729 52%, #090d18 100%);
+  }
+
+  #stars-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.75;
+  }
+
+  .page {
+    position: relative;
+    z-index: 3;
+    max-width: 520px;
+    margin: 0 auto;
+    min-height: 100svh;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  /* ===== COVER / HERO ===== */
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: 92svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    text-align: center;
+    padding: 40px 24px 52px;
+    overflow: hidden;
+  }
+
+  .hero-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    z-index: 0;
+    transform: scale(1.03);
+    transition: transform 6s ease-out;
+  }
+
+  .is-opened .hero-art {
+    transform: scale(1);
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(180deg,
+        rgba(7, 11, 20, 0.18) 0%,
+        rgba(11, 16, 29, 0.12) 32%,
+        rgba(11, 16, 29, 0.68) 68%,
+        rgba(11, 16, 29, 0.98) 94%,
+        #0b101d 100%);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .en-caption {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    color: var(--gold-bright);
+    margin: 0 0 10px;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+  }
+
+  .hero-salutation {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ivory);
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+  }
+
+  .hero-salutation .recipient-name {
+    color: var(--gold-bright);
+    font-weight: 600;
+    border-bottom: 1px solid rgba(229, 193, 112, 0.45);
+    padding-bottom: 2px;
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 8.6vw, 40px);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    margin: 0 0 14px;
+    color: var(--ivory);
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+  }
+
+  .hero-verse {
+    font-size: 14px;
+    color: var(--ivory-soft);
+    margin: 0 0 30px;
+    letter-spacing: 0.02em;
+    opacity: 0.92;
+  }
+
+  .open-btn {
+    appearance: none;
+    border: 1px solid rgba(244, 217, 147, 0.68);
+    background: linear-gradient(135deg, rgba(229, 193, 112, 0.28), rgba(184, 149, 79, 0.18));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--ivory);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    min-height: 52px;
+    padding: 0 30px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 24px rgba(229, 193, 112, 0.18);
+    transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .open-btn:active {
+    transform: scale(0.96);
+  }
+
+  .open-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: var(--gold-bright);
+    flex-shrink: 0;
+  }
+
+  .music-hint {
+    margin: 12px 0 0;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  /* ===== LETTER BODY ===== */
+  .letter {
+    padding: 16px 24px 20px;
+  }
+
+  .letter-section {
+    padding: 28px 0;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.85s ease, transform 0.85s ease;
+  }
+
+  .letter-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 10px 0 26px;
+    color: var(--gold);
+    opacity: 0.72;
+  }
+
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    max-width: 72px;
+    background: linear-gradient(90deg, transparent, var(--gold));
+  }
+
+  .ornament::after {
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .greeting-line {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--gold-bright);
+    margin: 0 0 18px;
+    letter-spacing: -0.015em;
+  }
+
+  .lead-copy {
+    font-size: 17px;
+    line-height: 1.88;
+    color: var(--ivory);
+    margin: 0 0 20px;
+    word-break: keep-all;
+  }
+
+  .story-frame {
+    position: relative;
+    background: rgba(20, 27, 45, 0.78);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 28px 22px 24px;
+    margin: 12px 0 20px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34);
+  }
+
+  .dialogue-q {
+    font-size: 16px;
+    color: var(--ivory-soft);
+    margin: 0 0 16px;
+    word-break: keep-all;
+  }
+
+  .dialogue-q strong {
+    color: var(--gold-bright);
+    font-weight: 600;
+  }
+
+  .dialogue-a {
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--ivory);
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-soft);
+    word-break: keep-all;
+  }
+
+  .highlight-quote {
+    text-align: center;
+    padding: 34px 16px;
+    margin: 6px 0;
+  }
+
+  .highlight-quote p {
+    font-size: 20px;
+    line-height: 1.72;
+    font-weight: 500;
+    color: var(--ivory);
+    margin: 0 0 14px;
+    word-break: keep-all;
+  }
+
+  .highlight-quote .gold-line {
+    color: var(--gold-bright);
+    font-weight: 600;
+  }
+
+  .highlight-sub {
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--ivory-soft);
+    margin: 0;
+    word-break: keep-all;
+  }
+
+  .hymn-echo {
+    text-align: center;
+    padding: 26px 20px;
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+    margin: 10px 0 24px;
+  }
+
+  .hymn-en {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--gold-bright);
+    margin: 0 0 10px;
+  }
+
+  .hymn-ko {
+    font-size: 14px;
+    color: var(--ivory-soft);
+    margin: 0 0 14px;
+    word-break: keep-all;
+  }
+
+  .yt-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--gold-bright);
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    background: rgba(229, 193, 112, 0.08);
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .yt-link:active {
+    transform: scale(0.97);
+    background: rgba(229, 193, 112, 0.16);
+  }
+
+  .source-toggle {
+    width: 100%;
+    min-height: 48px;
+    appearance: none;
+    background: rgba(246, 240, 226, 0.05);
+    border: 1px solid var(--line-soft);
+    border-radius: 14px;
+    color: var(--ivory-soft);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 500;
+    padding: 12px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.2s ease;
+  }
+
+  .source-toggle:active {
+    background: rgba(246, 240, 226, 0.1);
+  }
+
+  .source-wrap {
+    display: none;
+    margin-top: 12px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #0d1220;
+  }
+
+  .source-wrap.open {
+    display: block;
+  }
+
+  .source-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .source-caption {
+    padding: 12px 14px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .closing {
+    text-align: center;
+    padding: 26px 8px 18px;
+  }
+
+  .closing-message {
+    font-size: 17.5px;
+    line-height: 1.9;
+    color: var(--ivory);
+    margin: 0 0 24px;
+    word-break: keep-all;
+  }
+
+  .closing-message .recipient-name {
+    color: var(--gold-bright);
+    font-weight: 600;
+  }
+
+  .closing-date {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0 0 6px;
+    letter-spacing: 0.04em;
+  }
+
+  .signature {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold-bright);
+    margin: 0;
+  }
+
+  .credit {
+    margin: 28px 0 0;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.85;
+  }
+
+  /* ===== FLOATING MUSIC CONTROL (bottom-right, clear of app chrome) ===== */
+  .music-fab {
+    position: fixed;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    right: 16px;
+    z-index: 30;
+    min-height: 44px;
+    padding: 0 15px 0 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(229, 193, 112, 0.45);
+    background: rgba(11, 16, 29, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--gold-bright);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  .music-fab:active {
+    transform: scale(0.96);
+  }
+
+  .bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+    width: 14px;
+  }
+
+  .bars span {
+    display: block;
+    width: 3px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--gold-bright);
+    transition: height 0.2s ease;
+  }
+
+  .music-fab.playing .bars span:nth-child(1) { animation: bar 0.9s ease-in-out infinite; }
+  .music-fab.playing .bars span:nth-child(2) { animation: bar 0.7s ease-in-out infinite 0.15s; }
+  .music-fab.playing .bars span:nth-child(3) { animation: bar 1.0s ease-in-out infinite 0.3s; }
+
+  @keyframes bar {
+    0%, 100% { height: 4px; }
+    50% { height: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+<audio id="bgm" src="holy-night-bgm.mp3" loop preload="metadata"></audio>
+
+<button class="music-fab" id="musicBtn" type="button" aria-label="배경 음악 재생 또는 일시정지">
+  <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+  <span id="musicLabel">음악 켜기</span>
+</button>
+
+<main class="page" id="page">
+  <section class="hero" id="hero">
+    <img class="hero-art" src="hero.png" alt="고요한 성탄 밤하늘을 비추는 베들레헴의 별">
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="en-caption">O Holy Night · 2026</p>
+      <p class="hero-salutation" id="heroSalutation">소중한 분께,</p>
+      <h1 class="hero-title">독생자를 주신 사랑</h1>
+      <p class="hero-verse">요한일서 4장 9~15절 · 두란노 《생명의 삶》</p>
+      <button class="open-btn" id="openCardBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>
+        <span>카드 열고 음악 듣기</span>
+      </button>
+      <p class="music-hint">O Holy Night 선율이 함께 흘러나와요</p>
+    </div>
+  </section>
+
+  <article class="letter" id="letter">
+    <section class="letter-section" data-reveal>
+      <div class="ornament" aria-hidden="true">✦</div>
+      <p class="greeting-line" id="letterGreeting">소중한 분께,</p>
+      <p class="lead-copy">
+        얼마 전 이 글을 읽고 성탄절의 의미를 다시금 되새기게 되었습니다. 바쁘게 지나온 한 해 끝자락에서, 우리가 함께 이 마음을 잠시 되새겨 보는 것도 참 좋겠다는 생각이 들었습니다.
+      </p>
+      <p class="lead-copy">
+        하나님께 가장 귀한 것은 돈이나 황금, 온 우주가 아닙니다. 독생자, 외아들 예수 그리스도입니다.
+      </p>
+    </section>
+
+    <section class="letter-section" data-reveal>
+      <div class="story-frame">
+        <p class="dialogue-q">
+          예배를 마치고 나오던 한 아이가 물었습니다.<br>
+          <strong>“전도사님, 하나님도 죽기가 무서우셨나 봐요. 아들을 죽게 하셨잖아요!”</strong>
+        </p>
+        <p class="dialogue-a">
+          잠시 기도한 뒤 이렇게 대답했습니다.<br>
+          “네가 아직 아빠가 아니라 잘 모르는 것이 있단다. 아빠에게는 자기 목숨처럼 아들의 목숨이 귀해. 하나님이 죽는 게 무서우셔서 외아들을 대신 죽게 하신 것이 아니야. <strong>우리를 너무나 사랑하셔서, 우리를 살리시려고 무엇보다 소중한 외아들을 내주신 거야.</strong>”
+        </p>
+      </div>
+    </section>
+
+    <section class="letter-section" data-reveal>
+      <div class="highlight-quote">
+        <p>
+          하나님이 독생자를 주셨다는 것은<br>
+          <span class="gold-line">하나님의 전부를 주셨다는 뜻입니다.</span>
+        </p>
+        <p class="highlight-sub">
+          우리 죄를 사하시기 위해 아들을 화목제물로 보내셨고, 그 사랑이 우리를 살렸습니다. 그러므로 그 사랑을 받은 우리는 하나님을 사랑할 뿐 아니라 서로 사랑해야 합니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="letter-section" data-reveal>
+      <div class="hymn-echo">
+        <p class="hymn-en">“Fall on your knees, O hear the angel voices!<br>O night divine, O night when Christ was born.”</p>
+        <p class="hymn-ko">오 거룩한 밤, 구주 나신 밤 — 이 밤의 고요한 위로가 마음에 닿기를 바랍니다.</p>
+        <a class="yt-link" href="https://youtu.be/WTE8gt7Bk9I" target="_blank" rel="noopener noreferrer">
+          <span>▶</span>
+          <span>O Holy Night 원곡 영상 듣기</span>
+        </a>
+      </div>
+
+      <button class="source-toggle" id="sourceToggle" type="button" aria-expanded="false">
+        <span>직접 밑줄 친 《생명의 삶》 원문 보기</span>
+        <span id="sourceArrow">열기 ▾</span>
+      </button>
+      <div class="source-wrap" id="sourceWrap">
+        <img src="source-page.jpg" alt="직접 파란 펜과 빨간 펜으로 밑줄 친 생명의 삶 독생자를 주신 사랑 본문">
+        <div class="source-caption">
+          《생명의 삶》 131쪽 · 요한일서 4:9~15 「독생자를 주신 사랑」 (황명환 / 두란노)
+        </div>
+      </div>
+    </section>
+
+    <section class="letter-section closing" data-reveal>
+      <div class="ornament" aria-hidden="true">✦</div>
+      <p class="closing-message" id="closingMessage">
+        우리가 형제와 이웃을 긍휼히 여기고 섬길 때, 보이지 않는 하나님의 사랑이 우리 가운데서 드러납니다.<br><br>
+        올 성탄절, 사랑하는 분의 가정에도 이 사랑의 빛이 따뜻하게 머물기를 기도합니다.
+      </p>
+      <p class="closing-date">2026년 성탄절에</p>
+      <p class="signature" id="signature">형용준 드림</p>
+    </section>
+
+    <p class="credit">
+      배경 음악: O Holy Night (1분 15초 하이라이트 · 반복 재생)
+    </p>
+  </article>
+</main>
+
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var toName = (params.get("to") || params.get("name") || "").trim();
+  var fromName = (params.get("from") || "").trim();
+
+  var heroSalutation = document.getElementById("heroSalutation");
+  var letterGreeting = document.getElementById("letterGreeting");
+  var closingMessage = document.getElementById("closingMessage");
+  var signature = document.getElementById("signature");
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  if (toName) {
+    var safeTo = escapeHtml(toName);
+    heroSalutation.innerHTML = '<span class="recipient-name">' + safeTo + '</span> 님께,';
+    letterGreeting.textContent = toName + " 님께,";
+    closingMessage.innerHTML =
+      '우리가 형제와 이웃을 긍휼히 여기고 섬길 때, 보이지 않는 하나님의 사랑이 우리 가운데서 드러납니다.<br><br>' +
+      '올 성탄절, <span class="recipient-name">' + safeTo + '</span> 님의 가정에도 이 사랑의 빛이 따뜻하게 머물기를 기도합니다.';
+  }
+
+  if (fromName) {
+    signature.textContent = fromName;
+  }
+
+  // ===== AUDIO & OPEN CARD =====
+  var bgm = document.getElementById("bgm");
+  var musicBtn = document.getElementById("musicBtn");
+  var musicLabel = document.getElementById("musicLabel");
+  var openCardBtn = document.getElementById("openCardBtn");
+  var letterEl = document.getElementById("letter");
+  var isPlaying = false;
+  var userPaused = false;
+
+  function setPlayingUI(playing) {
+    isPlaying = playing;
+    if (playing) {
+      musicBtn.classList.add("playing");
+      musicLabel.textContent = "음악 끄기";
+    } else {
+      musicBtn.classList.remove("playing");
+      musicLabel.textContent = "음악 켜기";
+    }
+  }
+
+  function removeFirstTouchListeners() {
+    document.removeEventListener("pointerdown", handleFirstTouch, true);
+    document.removeEventListener("touchstart", handleFirstTouch, true);
+    document.removeEventListener("keydown", handleFirstTouch, true);
+  }
+
+  function playMusic(fromAuto) {
+    if (!bgm) return;
+    var p = bgm.play();
+    if (p && typeof p.then === "function") {
+      p.then(function () {
+        setPlayingUI(true);
+        removeFirstTouchListeners();
+      }).catch(function () {
+        if (!fromAuto) setPlayingUI(false);
+      });
+    } else {
+      setPlayingUI(true);
+      removeFirstTouchListeners();
+    }
+  }
+
+  function pauseMusic() {
+    if (!bgm) return;
+    bgm.pause();
+    setPlayingUI(false);
+  }
+
+  function handleFirstTouch(e) {
+    if (userPaused || isPlaying) return;
+    if (musicBtn && (e.target === musicBtn || musicBtn.contains(e.target))) return;
+    if (openCardBtn && (e.target === openCardBtn || openCardBtn.contains(e.target))) return;
+    playMusic(true);
+  }
+
+  document.addEventListener("pointerdown", handleFirstTouch, { passive: true, capture: true });
+  document.addEventListener("touchstart", handleFirstTouch, { passive: true, capture: true });
+  document.addEventListener("keydown", handleFirstTouch, { passive: true, capture: true });
+
+  // Attempt autoplay right away for desktop browsers that allow it
+  playMusic(true);
+
+  musicBtn.addEventListener("click", function () {
+    if (isPlaying) {
+      userPaused = true;
+      pauseMusic();
+    } else {
+      userPaused = false;
+      playMusic(false);
+    }
+  });
+
+  openCardBtn.addEventListener("click", function () {
+    userPaused = false;
+    document.body.classList.add("is-opened");
+    playMusic(false);
+    letterEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // ===== SOURCE PHOTO TOGGLE =====
+  var sourceToggle = document.getElementById("sourceToggle");
+  var sourceWrap = document.getElementById("sourceWrap");
+  var sourceArrow = document.getElementById("sourceArrow");
+  sourceToggle.addEventListener("click", function () {
+    var open = sourceWrap.classList.toggle("open");
+    sourceToggle.setAttribute("aria-expanded", String(open));
+    sourceArrow.textContent = open ? "접기 ▴" : "열기 ▾";
+  });
+
+  // ===== SCROLL REVEAL =====
+  var revealItems = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    revealItems.forEach(function (el) { io.observe(el); });
+  } else {
+    revealItems.forEach(function (el) { el.classList.add("visible"); });
+  }
+
+  // ===== SUBTLE STARLIGHT PARTICLES =====
+  var canvas = document.getElementById("stars-canvas");
+  if (canvas && canvas.getContext) {
+    var ctx = canvas.getContext("2d");
+    var w = 0, h = 0;
+    var motes = [];
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    for (var i = 0; i < 36; i++) {
+      motes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.7 + 0.5,
+        vy: Math.random() * 0.25 + 0.08,
+        vx: (Math.random() - 0.5) * 0.16,
+        a: Math.random() * 0.65 + 0.2
+      });
+    }
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < motes.length; i++) {
+        var m = motes[i];
+        m.y += m.vy;
+        m.x += m.vx;
+        if (m.y > h + 4) { m.y = -4; m.x = Math.random() * w; }
+        if (m.x < -4) m.x = w + 4;
+        if (m.x > w + 4) m.x = -4;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(244, 217, 147, " + m.a + ")";
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+  }
+})();
+</script>
+</body>
+</html>
